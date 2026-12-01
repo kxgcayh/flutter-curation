@@ -1,4 +1,4 @@
-"""Check skills/freezed/scripts/inspect.py (run by validate.json "commands").
+"""Check skills/freezed/scripts/inspect_project.py (run by validate.json "commands").
 
 1. On this fixture, after `flutter pub get`: the reported versions and
    dependency kinds match pubspec.lock, and lib/ models are counted.
@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SCRIPT = ROOT.parents[2] / "skills" / "freezed" / "scripts" / "inspect.py"
+SCRIPT = ROOT.parents[2] / "skills" / "freezed" / "scripts" / "inspect_project.py"
 failures = []
 
 
@@ -29,7 +29,7 @@ class Stop(Exception):
 
 
 def run(project, expect=0):
-    """Run inspect.py; a report is required when exit 0 is expected."""
+    """Run inspect_project.py; a report is required when exit 0 is expected."""
     r = subprocess.run([sys.executable, str(SCRIPT), "--project", str(project)], capture_output=True, text=True)
     if r.returncode != expect:
         failures.append(f"{project.name}: exit {r.returncode} (expected {expect})\n{r.stderr[-2000:]}")
@@ -132,7 +132,7 @@ def main():
         pass
     for f in failures:
         print(f"FAIL {f}")
-    print(f"inspect.py: {'FAILED' if failures else 'ok'} ({len(failures)} failures)")
+    print(f"inspect_project.py: {'FAILED' if failures else 'ok'} ({len(failures)} failures)")
     return 1 if failures else 0
 
 
