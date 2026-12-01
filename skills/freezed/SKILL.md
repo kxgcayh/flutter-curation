@@ -14,6 +14,8 @@ freezed generates the boilerplate of immutable data classes and unions: fields, 
 
 ## Step 1: inspect the project
 
+Run `python3 scripts/inspect.py --project <project dir>` (this skill's folder; read-only, Python 3 standard library). It prints the rows below as JSON, plus a `warnings` list of the rules that apply. Without Python, check by hand:
+
 | Look at | Why |
 | --- | --- |
 | `pubspec.lock` → `freezed`, `freezed_annotation` | 3.x and 4.x differ (table below); 2.x code needs migrating |
