@@ -24,8 +24,16 @@ def check(ok, message):
         failures.append(message)
 
 
-def run(project):
+class Stop(Exception):
+    pass
+
+
+def run(project, expect=0):
+    """Run inspect.py; a report is required when exit 0 is expected."""
     r = subprocess.run([sys.executable, str(SCRIPT), "--project", str(project)], capture_output=True, text=True)
+    if r.returncode != expect:
+        failures.append(f"{project.name}: exit {r.returncode} (expected {expect})\n{r.stderr[-2000:]}")
+        raise Stop
     return r.returncode, (json.loads(r.stdout) if r.returncode == 0 else None), r.stderr
 
 
@@ -47,10 +55,7 @@ def make(base, name, sdk, entries, files=None, lock=True):
 
 def fixture():
     lock = (ROOT / "pubspec.lock").read_text()
-    code, report, err = run(ROOT)
-    check(code == 0, f"fixture: exit {code} {err}")
-    if not report:
-        return
+    _, report, _ = run(ROOT)
     for package in ["freezed", "freezed_annotation", "json_serializable", "json_annotation", "build_runner"]:
         m = re.search(rf"\n  {package}:\n(?:    .*\n)*?    version: \"([^\"]+)\"", lock)
         check(report["versions"][package] == (m[1] if m else None), f"fixture: {package} version {report['versions'][package]} != lock {m and m[1]}")
@@ -63,18 +68,17 @@ def fixture():
 
 def synthetic(base):
     p = make(base, "nolock", ">=3.8.0 <4.0.0", [], lock=False)
-    code, _, err = run(p)
-    check(code == 3 and "pub get" in err, f"no lock: exit {code}, stderr {err!r}")
+    _, _, err = run(p, expect=3)
+    check("pub get" in err, f"no lock: stderr {err!r}")
 
-    code, _, _ = run(base)
-    check(code == 2, f"no pubspec.yaml: exit {code}")
+    run(base, expect=2)
 
     ws = make(base, "ws", "^3.8.0", [("freezed", "3.2.5", "transitive")])
     member = ws / "packages" / "app"
     (member / "lib").mkdir(parents=True)
     (member / "pubspec.yaml").write_text("name: app\nenvironment:\n  sdk: ^3.8.0\nresolution: workspace\n")
-    code, report, err = run(member)
-    check(code == 0 and report["versions"]["freezed"] == "3.2.5", f"workspace lock: exit {code} {err} {report and report['versions']}")
+    _, report, _ = run(member)
+    check(report["versions"]["freezed"] == "3.2.5", f"workspace lock: {report['versions']}")
 
     p = make(base, "pre", ">=3.8.0 <4.0.0", [
         ("freezed", "4.0.0-dev.3", "direct dev"),
@@ -120,9 +124,12 @@ def synthetic(base):
 
 
 def main():
-    fixture()
-    with tempfile.TemporaryDirectory() as tmp:
-        synthetic(Path(tmp))
+    try:
+        fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            synthetic(Path(tmp))
+    except Stop:
+        pass
     for f in failures:
         print(f"FAIL {f}")
     print(f"inspect.py: {'FAILED' if failures else 'ok'} ({len(failures)} failures)")
