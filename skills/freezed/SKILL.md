@@ -5,7 +5,7 @@ metadata:
   version: "0.6.0"
   docs-read: "2026-11-26"
   docs-source: "github.com/rrousselGit/freezed@0de587e (2026-11-24): packages/freezed README, CHANGELOG, migration_guide.md, build.yaml, lib/src; packages/freezed_annotation lib and CHANGELOG; packages/freezed_lint README; pub.dev version metadata for freezed, freezed_annotation, freezed_lint, json_annotation"
-  validated-against: "freezed 3.2.5 + json_serializable 6.15.2 on Flutter 3.44.9 (and 4.0.0-dev.3 with a broad range); 3.2.3 + 6.11.2 on Flutter 3.32.8"
+  validated-against: "freezed 4.0.3 + json_serializable 6.15.2 on Flutter 3.50.1 (CI, including the Dart 3.13 primary-constructor block); 3.2.5 + 6.15.2 on Flutter 3.44.9 (and 4.0.0-dev.3 with a broad range); 3.2.3 + 6.11.2 on Flutter 3.32.8"
 ---
 
 # freezed

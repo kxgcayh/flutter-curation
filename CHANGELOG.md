@@ -18,6 +18,12 @@ Each release records, per skill, **when the package's official documentation was
 
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
 
+### Sources
+
+| Skill | Docs read | Sources | Validated against |
+| --- | --- | --- | --- |
+| `freezed` | 2026-11-26 | [rrousselGit/freezed](https://github.com/rrousselGit/freezed/tree/0de587e) at `0de587e` (2026-11-24): freezed README, CHANGELOG, `migration_guide.md`, `build.yaml`, `lib/src`; freezed_annotation lib and CHANGELOG; freezed_lint README. pub.dev version metadata for freezed, freezed_annotation, freezed_lint and json_annotation | freezed 4.0.3 + json_serializable 6.15.2 on Flutter 3.50.1 (CI: all 23 blocks, including the Dart 3.13 primary-constructor block); 3.2.5 + 6.15.2 on Flutter 3.44.9, and 4.0.0-dev.3 with a range that admits 4.x; 3.2.3 + 6.11.2 on Flutter 3.32.8 (22 blocks; the primary-constructor block is skipped below Dart 3.13). Every block builds and analyzes clean, and 8 behaviour tests pass on each |
+
 ## [0.5.0] - 2026-11-26
 
 ### Added
