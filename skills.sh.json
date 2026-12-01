@@ -31,9 +31,10 @@
     },
     {
       "title": "Code generation",
-      "description": "Running, configuring and debugging build_runner builders such as json_serializable, freezed and riverpod_generator.",
+      "description": "Running and configuring build_runner, and freezed data classes and unions with JSON.",
       "skills": [
-        "build-runner"
+        "build-runner",
+        "freezed"
       ]
     }
   ],
