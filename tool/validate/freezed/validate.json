@@ -1,0 +1,27 @@
+{
+  "report": [
+    "freezed",
+    "freezed_annotation",
+    "json_serializable",
+    "json_annotation",
+    "build_runner"
+  ],
+  "needs_version": {
+    "models__7": {
+      "package": "dart",
+      "min": "3.13.0",
+      "reason": "Dart primary constructors need Dart 3.13 (and freezed 4)"
+    }
+  },
+  "smoke_tests": [
+    "test/behaviour_test.dart"
+  ],
+  "ignore_below": {
+    "json__1": {
+      "package": "json_annotation",
+      "min": "4.10.0",
+      "codes": ["invalid_annotation_target"],
+      "reason": "@JsonKey on parameters warns invalid_annotation_target before json_annotation 4.10"
+    }
+  }
+}
