@@ -30,7 +30,7 @@ void main() {
           ..['retry_count'] = 2,
       ],
     };
-    final page = Page<Shipment>.fromJson(
+    final page = PagedResponse<Shipment>.fromJson(
       json,
       (item) => Shipment.fromJson(item as Map<String, dynamic>),
     );

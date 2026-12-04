@@ -31,7 +31,7 @@
     },
     {
       "title": "Code generation",
-      "description": "Running build_runner, generating Freezed models and unions, and mapping Dart models to JSON.",
+      "description": "Running and configuring build_runner, freezed data classes and unions with JSON, and json_serializable models.",
       "skills": [
         "build-runner",
         "freezed",
