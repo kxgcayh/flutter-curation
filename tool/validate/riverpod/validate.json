@@ -15,5 +15,16 @@
     "flutter_riverpod",
     "riverpod_generator",
     "riverpod_annotation"
+  ],
+  "commands": [
+    {
+      "cmd": [
+        "python3",
+        "check_inspect_project.py"
+      ],
+      "package": "riverpod",
+      "min": "3.0.0",
+      "reason": "skills/riverpod/scripts/inspect_project.py reports this fixture's pubspec.lock, flags every lib/inspect/ case and passes its synthetic cases"
+    }
   ]
 }
