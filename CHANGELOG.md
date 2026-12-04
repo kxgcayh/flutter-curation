@@ -20,12 +20,14 @@ Each release records, per skill, **when the package's official documentation was
 
 - **Skill script guidance:** manual installs copy the whole skill folder, and `tool/check.py` requires each Python script to be linked from its `SKILL.md`.
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
+- **`json-serializable` skill** for generated JSON mappings on ordinary Dart classes. Covers missing and null keys, enum fallbacks, nested output maps, checked decoding, custom converters, read-only fields, generic API responses, and compatible annotation versions.
 
 ### Sources
 
 | Skill | Docs read | Sources | Validated against |
 | --- | --- | --- | --- |
 | `freezed` | 2026-11-26 | [rrousselGit/freezed](https://github.com/rrousselGit/freezed/tree/0de587e) at `0de587e` (2026-11-24): freezed README, CHANGELOG, `migration_guide.md`, `build.yaml`, `lib/src`; freezed_annotation lib and CHANGELOG; freezed_lint README. pub.dev version metadata for freezed, freezed_annotation, freezed_lint and json_annotation | freezed 4.0.3 + json_serializable 6.15.2 on Flutter 3.50.1 (CI: all 23 blocks, including the Dart 3.13 primary-constructor block); 3.2.5 + 6.15.2 on Flutter 3.44.9, and 4.0.0-dev.3 with a range that admits 4.x; 3.2.3 + 6.11.2 on Flutter 3.32.8 (22 blocks; the primary-constructor block is skipped below Dart 3.13). Every block builds and analyzes clean, and 8 behaviour tests pass on each |
+| `json-serializable` | 2026-12-04 | [google/json_serializable.dart](https://github.com/google/json_serializable.dart/tree/32706b930ba68767cc5e8f683eeed801d47b0f9a) at `32706b9`, plus pub.dev version metadata for json_serializable and json_annotation | json_serializable 6.11.2 + json_annotation 4.9.0 on Flutter 3.32.8 and 6.15.2 + 4.12.0 on Flutter 3.50.1 |
 
 ## [0.5.0] - 2026-11-26
 

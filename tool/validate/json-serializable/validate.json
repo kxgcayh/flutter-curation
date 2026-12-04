@@ -1,0 +1,4 @@
+{
+  "report": ["json_serializable", "json_annotation", "build_runner"],
+  "smoke_tests": ["test/behaviour_test.dart"]
+}

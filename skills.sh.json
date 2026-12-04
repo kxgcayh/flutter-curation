@@ -31,10 +31,11 @@
     },
     {
       "title": "Code generation",
-      "description": "Running and configuring build_runner, and freezed data classes and unions with JSON.",
+      "description": "Running and configuring build_runner, freezed data classes and unions with JSON, and json_serializable models.",
       "skills": [
         "build-runner",
-        "freezed"
+        "freezed",
+        "json-serializable"
       ]
     }
   ],
