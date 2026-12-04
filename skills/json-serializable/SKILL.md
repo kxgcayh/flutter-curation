@@ -1,6 +1,6 @@
 ---
 name: json-serializable
-description: Write, review or debug generated JSON mappings for ordinary Dart classes using json_serializable and json_annotation. Use for @JsonSerializable, @JsonKey, .g.dart serialization, field names, missing and null keys, enum fallbacks, nested objects and checked decoding errors.
+description: Write, review or debug generated JSON mappings for ordinary Dart classes using json_serializable and json_annotation. Use for @JsonSerializable, @JsonKey, .g.dart serialization, field names, missing and null keys, enum fallbacks, nested objects, custom converters, generic API responses and checked decoding errors.
 metadata:
   version: "0.6.0"
   docs-read: "2026-12-04"
@@ -35,8 +35,11 @@ These are fixture resolutions. In an app, follow its own lockfile. If the genera
 - **Handle unknown enum values deliberately.** `unknownEnumValue` can map a new server value to a sentinel enum member. The original token is lost. If it must survive a read and write, keep the raw string or use a converter that preserves it.
 - **Check the map you return.** Set `explicitToJson: true` when callers need nested objects in `toJson()` to be maps immediately. Test the output map before encoding it as text. Set `checked: true` when callers need `CheckedFromJsonException` for malformed input and inspect `innerError` for the underlying failure.
 
-## Reference
+## References
 
 | Task | Read |
 | --- | --- |
 | Generate an API response model that handles unknown status values, missing and null keys, and nested data | [Shipment model](references/shipment.md) |
+| Convert timestamps and control which fields are read or written | [Custom wire formats](references/converters.md) |
+| Decode and encode lists of typed items in a generic response | [Generic API responses](references/generics.md) |
+| Set package defaults or diagnose unexpected generated output | [Configuration and diagnosis](references/configuration.md) |

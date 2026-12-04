@@ -20,7 +20,7 @@ Each release records, per skill, **when the package's official documentation was
 
 - **Skill script guidance:** manual installs copy the whole skill folder, and `tool/check.py` requires each Python script to be linked from its `SKILL.md`.
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
-- **`json-serializable` skill** for generated JSON mappings on ordinary Dart classes. Covers missing and null keys, enum fallbacks, nested output maps, checked decoding, and compatible annotation versions.
+- **`json-serializable` skill** for generated JSON mappings on ordinary Dart classes. Covers missing and null keys, enum fallbacks, nested output maps, checked decoding, custom converters, read-only fields, generic API responses, and compatible annotation versions.
 
 ### Sources
 
