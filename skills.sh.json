@@ -31,10 +31,11 @@
     },
     {
       "title": "Code generation",
-      "description": "Running and configuring build_runner, and freezed data classes and unions with JSON.",
+      "description": "Running build_runner, generating Freezed models and unions, and mapping Dart models to JSON.",
       "skills": [
         "build-runner",
-        "freezed"
+        "freezed",
+        "json-serializable"
       ]
     }
   ],
