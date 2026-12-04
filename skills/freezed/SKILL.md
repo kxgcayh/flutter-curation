@@ -14,6 +14,8 @@ freezed generates the boilerplate of immutable data classes and unions: fields, 
 
 ## Step 1: inspect the project
 
+From this skill's folder, run `python3 scripts/inspect_project.py --project "/absolute/path/to/project"`. The [inspection script](scripts/inspect_project.py) uses the Python 3 standard library and prints a JSON report without changing the project. If Python or the script is unavailable, check these items by hand:
+
 | Look at | Why |
 | --- | --- |
 | `pubspec.lock` → `freezed`, `freezed_annotation` | 3.x and 4.x differ (table below); 2.x code needs migrating |

@@ -16,6 +16,14 @@
   "smoke_tests": [
     "test/behaviour_test.dart"
   ],
+  "commands": [
+    {
+      "cmd": ["python3", "check_inspect_project.py"],
+      "package": "freezed",
+      "min": "3.0.0",
+      "reason": "skills/freezed/scripts/inspect_project.py reports this fixture's pubspec.lock and passes its synthetic cases"
+    }
+  ],
   "ignore_below": {
     "json__1": {
       "package": "json_annotation",
