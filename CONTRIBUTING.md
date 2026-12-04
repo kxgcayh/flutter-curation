@@ -31,6 +31,13 @@ skills/<package>/
     └── <topic>.md      # depth, loaded only when a task needs it
 ```
 
+Skills can also include an optional `scripts/` folder. Link each script from `SKILL.md` by its relative path, show how to run it, and give a manual fallback for users without Python.
+
+- Use the Python 3 standard library. Accept flags, provide `--help`, and run without prompts.
+- Print JSON to stdout and diagnostics to stderr. Exit nonzero on errors.
+- Keep inspection scripts read-only. Version checks must match the skill's documented rules.
+- Run the script through the fixture's `commands` in `validate.json`. For package inspection, compare the reported versions with the fixture's `pubspec.lock` on both supported SDKs.
+
 `src/` is optional local research (crawled docs, upstream checkouts, notes). It isn't a release input, and you don't need it to validate a skill. Keep your local `src/` out of commits, for example with `.git/info/exclude`.
 
 ### SKILL.md front matter
@@ -79,6 +86,7 @@ python3 tool/validate/run.py dio    # one validation project
 - all JSON files parse
 - the four plugin manifests agree on `name`, `version` and `license`
 - each `SKILL.md` has valid front matter (name pattern, description length, the required `metadata` keys)
+- each Python script under a skill's `scripts/` folder is linked from its `SKILL.md`
 - each skill is registered in the README and `skills.sh.json`
 - `CHANGELOG.md` has a section for the manifest version, or `Unreleased`
 - inline relative links and anchors resolve, and no file has an odd number of ```` ``` ```` fences

@@ -24,6 +24,7 @@ from pathlib import Path
 
 PACKAGES = ["freezed", "freezed_annotation", "json_serializable", "json_annotation", "build_runner", "freezed_lint"]
 LEGACY_CALLS = ["when", "maybeWhen", "whenOrNull", "maybeMap", "mapOrNull"]
+WORKSPACE_RESOLUTION = re.compile(r"^resolution:[ \t]*(?:workspace|'workspace'|\"workspace\")[ \t]*(?:#[^\n]*)?$", re.M)
 
 
 def version_tuple(v):
@@ -32,16 +33,17 @@ def version_tuple(v):
 
 
 def find_lock(project, pubspec):
-    """pubspec.lock next to pubspec.yaml; for a pub workspace member
-    (`resolution: workspace`), the lock of the nearest ancestor package."""
+    """Use the package's own lock or the outer root's shared workspace lock."""
     if (project / "pubspec.lock").exists():
         return project / "pubspec.lock"
-    if not re.search(r"^resolution:\s*workspace\s*$", pubspec, re.M):
+    if not WORKSPACE_RESOLUTION.search(pubspec):
         return None
     for directory in project.parents:
-        if (directory / "pubspec.yaml").exists():
-            lock = directory / "pubspec.lock"
-            return lock if lock.exists() else None
+        parent_spec = directory / "pubspec.yaml"
+        if not parent_spec.is_file() or WORKSPACE_RESOLUTION.search(parent_spec.read_text()):
+            continue
+        lock = directory / "pubspec.lock"
+        return lock if lock.is_file() else None
     return None
 
 

@@ -86,15 +86,24 @@ def synthetic(base):
 
     # Workspace: the root lock marks freezed "direct main" because a sibling
     # depends on it normally; this member declares it in dev_dependencies.
-    ws = make(base, "ws", "^3.8.0", [("freezed", "3.2.5", "direct main"), ("freezed_annotation", "3.1.0", "direct main")])
+    ws = make(base, "ws", "^3.8.0", [("freezed", "3.2.5", "direct main"), ("freezed_annotation", "3.1.0", "direct main")],
+              environment="environment:\n  sdk: ^3.8.0\nworkspace: [packages/app]\n")
     member = ws / "packages" / "app"
     (member / "lib").mkdir(parents=True)
     (member / "pubspec.yaml").write_text(pubspec_text("app", [("freezed_annotation", "", "direct main"), ("freezed", "", "direct dev")],
-                                                      "environment:\n  sdk: ^3.8.0\n", "resolution: workspace\n"))
+                                                      "environment:\n  sdk: ^3.8.0\n", "resolution: workspace\nworkspace: [feature]\n"))
     _, report, _ = run(member)
     check(report["versions"]["freezed"] == "3.2.5", f"workspace lock: {report['versions']}")
     check(report["dependencies"]["freezed"] == "dev", f"workspace member: freezed kind {report['dependencies']['freezed']}, expected dev from its own pubspec")
     check(not any("freezed is in dependencies" in w for w in report["warnings"]), f"workspace member: sibling's dependency leaked: {report['warnings']}")
+
+    feature = member / "feature"
+    feature.mkdir()
+    (feature / "pubspec.yaml").write_text(pubspec_text("feature", [("freezed", "", "direct dev")],
+                                                       "environment:\n  sdk: ^3.8.0\n", "resolution: 'workspace' # shared lock\n"))
+    _, report, _ = run(feature)
+    check(report["versions"]["freezed"] == "3.2.5", f"nested workspace lock: {report['versions']}")
+    check(report["dependencies"]["freezed"] == "dev", f"nested workspace: {report['dependencies']}")
 
     # A standalone package nested in another (e.g. example/) must not use the parent's lock.
     nested = ws / "example"

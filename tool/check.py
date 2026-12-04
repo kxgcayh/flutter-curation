@@ -101,7 +101,8 @@ def main():
 
     for name in skills:
         path = ROOT / "skills" / name / "SKILL.md"
-        fm = front_matter(path.read_text())
+        skill_text = path.read_text()
+        fm = front_matter(skill_text)
         rel = path.relative_to(ROOT)
         if fm is None:
             error(f"{rel}: missing front matter")
@@ -125,7 +126,11 @@ def main():
             error(f"README.md: '{name}' missing from the Available skills table")
         if name not in grouped:
             error(f"skills.sh.json: '{name}' is not in any grouping")
-        for md in sorted((ROOT / "skills" / name).rglob("*.md")):
+        for script in sorted((path.parent / "scripts").rglob("*.py")):
+            script_path = script.relative_to(path.parent).as_posix()
+            if f"]({script_path})" not in skill_text:
+                error(f"{rel}: missing link to {script_path}")
+        for md in sorted(path.parent.rglob("*.md")):
             check_markdown(md)
 
     for unknown in sorted(grouped - set(skills)):

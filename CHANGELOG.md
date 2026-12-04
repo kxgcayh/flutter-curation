@@ -16,7 +16,9 @@ Each release records, per skill, **when the package's official documentation was
   - findings that differ from upstream docs: `@Assert` with a non-constant condition on a `const factory` generates invalid code; `@JsonSerializable` on a factory always warns `invalid_annotation_target`, and `@JsonKey` on parameters warns only before json_annotation 4.10; freezed_lint 0.1 is an analyzer plugin, not a `custom_lint` package
   - the build errors for a missing `abstract` / `sealed`, mixin or `._()` constructor, reproduced
   - `scripts/inspect_project.py` (pilot for #4): a read-only, standard-library Python script for Step 1. It prints resolved versions, dependency kinds, the SDK lower bound, `@freezed` / `fromJson` / legacy `when` counts and `build.yaml` / freezed_lint config as JSON, with warnings for the skill's rules. `tool/validate/freezed/check_inspect_project.py` checks it against the fixture's `pubspec.lock` and synthetic projects on each SDK
+  - The inspector finds the shared lock file for packages in nested Pub workspaces.
 
+- **Skill script guidance:** manual installs copy the whole skill folder, and `tool/check.py` requires each Python script to be linked from its `SKILL.md`.
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
 
 ### Sources

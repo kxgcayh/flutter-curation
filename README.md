@@ -62,7 +62,7 @@ Use `-a <agent>` to choose the agent.
 
 ### Manual
 
-Copy a whole folder under [`skills/`](skills/), including its `SKILL.md` and `references/`, into the target project's skills directory: for example `.claude/skills/` for Claude Code, or `.agents/skills/` for Codex.
+Copy the whole skill folder under [`skills/`](skills/), including `SKILL.md`, `references/` and `scripts/` if present. Use the target project's skills directory, such as `.claude/skills/` for Claude Code or `.agents/skills/` for Codex.
 
 ```sh
 git clone https://github.com/kxgcayh/flutter-curation.git
