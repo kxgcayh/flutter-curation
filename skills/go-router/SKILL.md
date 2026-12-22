@@ -2,10 +2,10 @@
 name: go-router
 description: Set up, write, review, debug or migrate Flutter navigation that uses go_router (GoRouter, GoRoute, MaterialApp.router, context.go/push/pop, path and query parameters, named routes, redirect, onEnter guards, refreshListenable auth redirects, ShellRoute, StatefulShellRoute tabs, deep links with App Links and universal links, web URL strategy, transitions, state restoration, go_router_builder type-safe routes). Use for go_router navigation, typed routes, route guards, shell navigator state and platform links, and for upgrading go_router across breaking versions 14 to 18. Use the riverpod skill for auth-state ownership, flutter-hooks for widget lifecycles, and dio for HTTP authentication and token refresh.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   docs-read: "2026-11-26"
-  docs-source: "github.com/flutter/packages@da586f5 (2026-11-25): packages/go_router README, doc/*.md topics, lib/src, example/, test/, CHANGELOG; docs.flutter.dev deep-linking, set-up-app-links, set-up-universal-links, url-strategies (updated 2026-07 to 2026-11)"
-  validated-against: "go_router 18.1.4 + go_router_builder 4.5.3 on Flutter 3.50.1; 18.1.4 + 4.5.0 on Flutter 3.44.9 (with source_helper <1.4.0); 17.0.0 + 4.1.2 on Flutter 3.32.8"
+  docs-source: "github.com/flutter/packages@da586f5 (2026-11-25): packages/go_router README, doc/*.md topics, lib/src, example/, test/, CHANGELOG; docs.flutter.dev deep-linking, set-up-app-links, set-up-universal-links, url-strategies (updated 2026-07 to 2026-11); app-type detection in lib/src/pages of go_router 17.0.0, 17.5.0, 18.0.0 and 18.2.1 from pub.dev (read 2026-12-22)"
+  validated-against: "go_router 18.2.1 + go_router_builder 4.5.5 on Flutter 3.50.1; 18.1.4 + 4.5.0 on Flutter 3.44.9 (with source_helper <1.4.0); 17.0.0 + 4.1.2 on Flutter 3.32.8"
 ---
 
 # go_router
@@ -18,7 +18,7 @@ Read `pubspec.yaml` / `pubspec.lock`, and find the existing `GoRouter`:
 
 | Found | Meaning |
 | --- | --- |
-| `go_router` 18.x | Flutter ≥ 3.44. go_router uses `material_ui` / `cupertino_ui`; match the project's UI imports |
+| `go_router` 18.x | Flutter ≥ 3.44. The app must use `material_ui` / `cupertino_ui`, or it silently loses page transitions (see [UI imports](#ui-imports)) |
 | `go_router` 15–17 | URLs are case-sensitive (15+); `onEnter` exists from 16.3; see the version table |
 | `go_router` < 14, or `GoRouteData` classes without a generated mixin | Old API: read [testing-and-migration.md](references/testing-and-migration.md) |
 | `go_router_builder` + `@TypedGoRoute` | Type-safe routes: keep using them ([type-safe-routes.md](references/type-safe-routes.md)) |
@@ -47,7 +47,18 @@ APIs in this skill that need newer releases:
 - regex path parameters: documented in 17.5, with the nested-group parsing fix in 18.1.3
 - `clipBehavior` on shells: 18.1+
 
-The examples import `package:flutter/material.dart` (the import style the older validated SDKs need). Match the app's own imports when it uses the split `material_ui` / `cupertino_ui` packages.
+### UI imports
+
+go_router picks the page type for `builder` routes by looking for a `MaterialApp` or `CupertinoApp` above the router. Flutter's own libraries and the split `material_ui` / `cupertino_ui` packages each define these classes, and go_router only recognises the ones it imports:
+
+| go_router | Recognises the app widget from |
+| --- | --- |
+| 17.x | `package:flutter/material.dart`, `package:flutter/cupertino.dart` |
+| 18.0+ | `package:material_ui/material_ui.dart`, `package:cupertino_ui/cupertino_ui.dart` |
+
+- **A mismatch fails silently:** `builder` routes get a `NoTransitionPage` (0 ms) and the plain error screen, with no exception.
+- **Moving to 18:** run `flutter pub add material_ui` (or `cupertino_ui`) and change the import in every file together. The old and new classes are different types, so they can't be mixed.
+- **The examples here** import `package:flutter/material.dart`, for go_router 17. On 18+, use the `material_ui` import instead.
 
 ## Minimal setup
 

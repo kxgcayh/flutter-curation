@@ -73,7 +73,7 @@ Migrate gradually. Start with a single `/` route for the existing home screen. `
 
 | Version | Change | What to do |
 | --- | --- | --- |
-| 18.0 | migrated to `material_ui` / `cupertino_ui`; needs Flutter 3.44 / Dart 3.12 | upgrade Flutter; match the project's UI imports |
+| 18.0 | migrated to `material_ui` / `cupertino_ui`; needs Flutter 3.44 / Dart 3.12 | upgrade Flutter; move the whole app to `material_ui` / `cupertino_ui`, or `builder` routes silently lose their page transitions (see UI imports in SKILL.md) |
 | 17.0 | navigation inside `ShellRoute` notifies the root `GoRouter` observers by default; new `notifyRootObserver` | dedupe analytics, or set `notifyRootObserver: false` |
 | 16.0 | `GoRouteData` changes: typed routes use a generated mixin, with `.go/.push/.location` on the route | upgrade `go_router_builder` (≥ 3.0; 4.0+ makes the mixin public: `with $XRoute`, while 3.x used `with _$XRoute`), add the mixins, re-run `build_runner` |
 | 15.0 | URLs are case-sensitive | fix links with the wrong case, or set `caseSensitive: false` on specific routes |
