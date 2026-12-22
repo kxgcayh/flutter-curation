@@ -17,6 +17,7 @@ each case built with build_runner (failing on warnings not matched by
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,12 +39,19 @@ def resolved(lock_text, package):
     return m.group(1) if m else None
 
 
+def clear_build_cache(project):
+    """Drop build_runner's cache. Kept across an SDK switch, it can leave outputs
+    from the other SDK's generator that reference APIs the resolved packages lack."""
+    shutil.rmtree(project / ".dart_tool" / "build", ignore_errors=True)
+
+
 def validate(skill_dir):
     config = json.loads((skill_dir / "validate.json").read_text())
 
     steps = [["flutter", "pub", "get"], ["python3", "extract.py"]]
     if re.search(r"(?m)^\s+build_runner:", (skill_dir / "pubspec.yaml").read_text()):
         steps.append(["dart", "run", "build_runner", "build"])
+        clear_build_cache(skill_dir)
     pubspec = skill_dir / "pubspec.yaml"
     original_pubspec = pubspec.read_text()
     try:
@@ -134,6 +142,7 @@ def build_case(case, config):
         if r.returncode:
             print(r.stdout[-2000:], r.stderr[-2000:])
             return False
+    clear_build_cache(case)
     r = run(["dart", "run", "build_runner", "build"], case)
     out = r.stdout + r.stderr
     # A warning is its `W ` line plus the indented lines up to the next status line.

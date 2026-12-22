@@ -18,4 +18,4 @@ Each `<skill>/` folder is a small Flutter project:
 
 `build-runner/` is different: its skill is mostly YAML. `extract.py` turns each `build.yaml` block into `cases/<reference>__<n>/`, a copy of the fixture with that block as its `build.yaml`. `run.py` builds each case, fails on build_runner warnings not listed in `allowed_warnings` (an unknown builder key, a missing `part`), and analyzes the output. `commands` adds `build_runner build --only-check` where build_runner 2.16+ resolves.
 
-Generated fixtures, `cases/`, `manifest.json` and `pubspec.lock` are gitignored.
+Generated fixtures, `cases/`, `manifest.json` and `pubspec.lock` are gitignored. Before each build, `run.py` deletes the fixture's `.dart_tool/build` cache. When you switch SDKs, delete `pubspec.lock` as well.

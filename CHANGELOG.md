@@ -22,6 +22,10 @@ Each release records, per skill, **when the package's official documentation was
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
 - **`json-serializable` skill** for generated JSON mappings on ordinary Dart classes. Covers missing and null keys, enum fallbacks, nested output maps, checked decoding, custom converters, read-only fields, generic API responses, and compatible annotation versions.
 
+### Fixed
+
+- **Validation after an SDK switch:** `tool/validate/run.py` deletes build_runner's `.dart_tool/build` cache before each build. The cache could keep outputs from the other SDK's generator: after two runs on Flutter 3.50.1, a run on 3.32.8 failed with `Undefined class 'WhenComplete'` in six riverpod `.g.dart` files.
+
 ### Sources
 
 | Skill | Docs read | Sources | Validated against |
