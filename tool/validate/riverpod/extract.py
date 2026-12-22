@@ -110,6 +110,10 @@ def render(key, code):
         note.append("added generated Counter in the same library")
     return code, extra, note
 
+# Deprecated from Flutter 3.47, but its replacement, material_ui, can't resolve on
+# the oldest supported SDK. Ignored per import so other deprecations still show.
+MATERIAL = "import 'package:flutter/material.dart';"
+
 def write(path, key, code, source, line):
     code, extra, note = render(key, code)
     imports = re.findall(r"(?m)^import .*?;[^\n]*", code + "\n" + extra)
@@ -119,7 +123,7 @@ def write(path, key, code, source, line):
         note.append("mapped original part directive to fixture basename")
     prefixes = [
         "import 'dart:async';",
-        "import 'package:flutter/material.dart';",
+        MATERIAL,
         "import 'package:hooks_riverpod/hooks_riverpod.dart';",
         "import 'package:flutter_hooks/flutter_hooks.dart';",
         "import 'package:riverpod_annotation/riverpod_annotation.dart';",
@@ -136,9 +140,11 @@ def write(path, key, code, source, line):
     if key == ("scopes", 10):
         prefixes[-1] = "import 'package:riverpod_skill_validation/stubs.dart' hide Counter;"
     parts = f"part '{path.stem}.g.dart';\n" if re.search(r"@riverpod\b|@Riverpod\(", code + extra) else ""
+    header = "\n".join(dict.fromkeys(prefixes + imports))
+    header = header.replace(MATERIAL, "// ignore: deprecated_member_use\n" + MATERIAL)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"// Extracted from {source}:{line}\n// ignore_for_file: unused_import, unused_local_variable, unused_element, unnecessary_import\n"
-                    + "\n".join(dict.fromkeys(prefixes + imports)) + "\n" + parts + "\n" + extra + "\n" + code)
+                    + header + "\n" + parts + "\n" + extra + "\n" + code)
     return note
 
 def main():

@@ -27,6 +27,7 @@ Each release records, per skill, **when the package's official documentation was
 
 - **Validation after an SDK switch:** `tool/validate/run.py` deletes build_runner's `.dart_tool/build` cache before each build. The cache could keep outputs from the other SDK's generator: after two runs on Flutter 3.50.1, a run on 3.32.8 failed with `Undefined class 'WhenComplete'` in six riverpod `.g.dart` files.
 - **`go-router` UI imports** (#11): on go_router 18+, an app that still imports `package:flutter/material.dart` or `cupertino.dart` silently loses its page transitions, because go_router only recognises the `MaterialApp` / `CupertinoApp` it imports itself. The skill said to match the project's imports; it now says to move the whole app to `material_ui` / `cupertino_ui`.
+- **Deprecation noise in the `riverpod` fixture** (#11): on Flutter 3.47+, validation printed the `material.dart` deprecation 60 times. The fixture now ignores it on that import only, so other deprecations still show.
 
 ### Sources
 
