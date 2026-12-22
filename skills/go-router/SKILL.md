@@ -5,7 +5,7 @@ metadata:
   version: "0.6.0"
   docs-read: "2026-11-26"
   docs-source: "github.com/flutter/packages@da586f5 (2026-11-25): packages/go_router README, doc/*.md topics, lib/src, example/, test/, CHANGELOG; docs.flutter.dev deep-linking, set-up-app-links, set-up-universal-links, url-strategies (updated 2026-07 to 2026-11); app-type detection in lib/src/pages of go_router 17.0.0, 17.5.0, 18.0.0 and 18.2.1 from pub.dev (read 2026-12-22)"
-  validated-against: "go_router 18.2.1 + go_router_builder 4.5.5 on Flutter 3.50.1; 18.1.4 + 4.5.0 on Flutter 3.44.9 (with source_helper <1.4.0); 17.0.0 + 4.1.2 on Flutter 3.32.8"
+  validated-against: "go_router 18.2.1 + go_router_builder 4.5.5 on Flutter 3.50.1; 18.2.1 + 4.5.0 on Flutter 3.44.9 (with source_helper <1.4.0); 17.0.0 + 4.1.2 on Flutter 3.32.8"
 ---
 
 # go_router
@@ -34,8 +34,8 @@ Newest go_router releases per Flutter SDK, from pub.dev:
 | 3.32 | 17.0.0 | 4.1.2 |
 | 3.35 | 17.2.3 | 4.3.0 |
 | 3.38 – 3.41 | 17.5.0 | 4.5.0 |
-| 3.44 | 18.1.4 | 4.5.0 |
-| 3.47+ | 18.1.4 | 4.5.3 |
+| 3.44 | 18.2.1 | 4.5.0 |
+| 3.47+ | 18.2.1 | 4.5.5 |
 
 If a fresh `pub get` resolves `go_router_builder` ≤ 4.5.0 together with `source_helper` 1.4.0, which is likely on Flutter 3.38–3.46, `build_runner` fails before reading your routes. Pin `source_helper: '<1.4.0'` (see [type-safe-routes.md](references/type-safe-routes.md)).
 

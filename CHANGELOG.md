@@ -23,6 +23,10 @@ Each release records, per skill, **when the package's official documentation was
 - **`AGENTS.md`** for AI agents contributing to this repository: research and validation rules, scope limits, and what agents may not modify or do. `CLAUDE.md` imports it for Claude Code.
 - **`json-serializable` skill** for generated JSON mappings on ordinary Dart classes. Covers missing and null keys, enum fallbacks, nested output maps, checked decoding, custom converters, read-only fields, generic API responses, and compatible annotation versions.
 
+### Changed
+
+- **`go-router` version table:** go_router 18.2.1 on Flutter 3.44 and newer, with go_router_builder 4.5.5 on Flutter 3.47+ (3.44 still resolves 4.5.0).
+
 ### Fixed
 
 - **Validation after an SDK switch:** `tool/validate/run.py` deletes build_runner's `.dart_tool/build` cache before each build. The cache could keep outputs from the other SDK's generator: after two runs on Flutter 3.50.1, a run on 3.32.8 failed with `Undefined class 'WhenComplete'` in six riverpod `.g.dart` files.
@@ -35,7 +39,7 @@ Each release records, per skill, **when the package's official documentation was
 | --- | --- | --- | --- |
 | `freezed` | 2026-11-26 | [rrousselGit/freezed](https://github.com/rrousselGit/freezed/tree/0de587e) at `0de587e` (2026-11-24): freezed README, CHANGELOG, `migration_guide.md`, `build.yaml`, `lib/src`; freezed_annotation lib and CHANGELOG; freezed_lint README. pub.dev version metadata for freezed, freezed_annotation, freezed_lint and json_annotation | freezed 4.0.3 + json_serializable 6.15.2 on Flutter 3.50.1 (CI: all 23 blocks, including the Dart 3.13 primary-constructor block); 3.2.5 + 6.15.2 on Flutter 3.44.9, and 4.0.0-dev.3 with a range that admits 4.x; 3.2.3 + 6.11.2 on Flutter 3.32.8 (22 blocks; the primary-constructor block is skipped below Dart 3.13). Every block builds and analyzes clean, and 8 behaviour tests pass on each |
 | `riverpod` (script) | 2026-11-26 | [rrousselGit/riverpod](https://github.com/rrousselGit/riverpod/tree/a16873f) at `a16873f` (2026-11-17): riverpod_lint 3.2.0 README, CHANGELOG and `lib/src/lints/`; riverpod CHANGELOG (`isAutoDispose`, 3.0.0-dev.12); docs `concepts2/refs.md` | riverpod 3.5.0 + riverpod_generator 4.0.10 on Flutter 3.50.1; riverpod 3.1.0 + riverpod_generator 4.0.0+1 on Flutter 3.32.8. Snippets analyze clean, 2 smoke tests and the script checker pass on each |
-| `go-router` (UI imports) | 2026-12-22 | go_router 17.0.0, 17.5.0, 18.0.0 and 18.2.1 from pub.dev: `lib/src/pages/material.dart`, `lib/src/pages/cupertino.dart`; 18.x CHANGELOG | go_router 18.2.1 + go_router_builder 4.5.5 on Flutter 3.50.1; 17.0.0 + 4.1.2 on Flutter 3.32.8. Page types measured with widget tests on 17.5.0 and 18.2.1 (Flutter 3.50.1), for old and split Material and Cupertino apps |
+| `go-router` (UI imports) | 2026-12-22 | go_router 17.0.0, 17.5.0, 18.0.0 and 18.2.1 from pub.dev: `lib/src/pages/material.dart`, `lib/src/pages/cupertino.dart`; 18.x CHANGELOG | go_router 18.2.1 + go_router_builder 4.5.5 on Flutter 3.50.1; 18.2.1 + 4.5.0 on Flutter 3.44.9 (with source_helper <1.4.0); 17.0.0 + 4.1.2 on Flutter 3.32.8. Page types measured with widget tests on 17.5.0 and 18.2.1 (Flutter 3.50.1), for old and split Material and Cupertino apps |
 | `json-serializable` | 2026-12-04 | [google/json_serializable.dart](https://github.com/google/json_serializable.dart/tree/32706b930ba68767cc5e8f683eeed801d47b0f9a) at `32706b9`, plus pub.dev version metadata for json_serializable and json_annotation | json_serializable 6.11.2 + json_annotation 4.9.0 on Flutter 3.32.8 and 6.15.2 + 4.12.0 on Flutter 3.50.1 |
 
 ## [0.5.0] - 2026-11-26
