@@ -2,10 +2,10 @@
 name: riverpod
 description: Write, review, debug or migrate Riverpod 3.x code in Flutter and Dart. Use for riverpod, flutter_riverpod, hooks_riverpod, riverpod_generator and @riverpod code, including Notifier/AsyncNotifier, ref.watch/read/listen, provider lifecycles and auto-dispose, AsyncValue, ProviderScope overrides, testing providers, and migrating to Riverpod 3 from Riverpod 2.x, StateNotifier, ChangeNotifier or package:provider.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   docs-read: "2026-11-26"
   docs-source: "https://riverpod.dev/docs (32 pages) + github.com/rrousselGit/riverpod@a16873f (2026-11-17)"
-  validated-against: "riverpod 3.5.0, riverpod_generator 4.0.10, riverpod_annotation 4.0.8 (Flutter 3.44.9); riverpod 3.1.0 (Flutter 3.32.8)"
+  validated-against: "riverpod 3.5.0, riverpod_generator 4.0.10, riverpod_annotation 4.0.8 (Flutter 3.50.1); riverpod 3.1.0, riverpod_generator 4.0.0+1, riverpod_annotation 4.0.0 (Flutter 3.32.8); scripts/inspect_project.py checked on both"
 ---
 
 # Riverpod 3.x
@@ -14,7 +14,9 @@ Riverpod is a reactive cache and dependency-injection framework for Dart and Flu
 
 ## Step 1: inspect the project before writing code
 
-Read `pubspec.yaml` (and `pubspec.lock` when present) and match the project's existing style:
+From this skill's folder, run `python3 scripts/inspect_project.py --project "/absolute/path/to/project"`. The [inspection script](scripts/inspect_project.py) uses the Python 3 standard library and prints a JSON report without changing the project: resolved versions, provider style, legacy APIs, riverpod_lint setup, and candidate rule breaks (`ref.read` in `build`, manual families without auto-dispose). Confirm each finding in the code before changing it.
+
+If Python or the script is unavailable, read `pubspec.yaml` (and `pubspec.lock` when present) and match the project's existing style:
 
 | Found | Meaning |
 | --- | --- |
